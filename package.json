@@ -1,0 +1,53 @@
+{
+  "name": "jigsaw-puzzle-kit",
+  "version": "0.1.0",
+  "description": "A React jigsaw puzzle toolkit with event-based sessions, replayable moves, generation settings, and embeddable UI primitives.",
+  "type": "module",
+  "main": "src/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./src/react/index.js"
+    },
+    "./styles.css": "./src/PuzzleMiniGame.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json --emitDeclarationOnly",
+    "test": "npm run build && node --test --experimental-test-isolation=none test/puzzle.test.mjs",
+    "dev": "vite --config demo/vite.config.ts --host 127.0.0.1",
+    "build:demo": "npm run build && vite build --config demo/vite.config.ts"
+  },
+  "keywords": [
+    "jigsaw",
+    "puzzle",
+    "react",
+    "game",
+    "events",
+    "replay"
+  ],
+  "author": "catplaybots",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.0"
+  }
+}
